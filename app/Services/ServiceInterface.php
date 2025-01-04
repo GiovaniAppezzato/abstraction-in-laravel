@@ -10,8 +10,6 @@ use App\Exceptions\ValidationOnAbstractServiceException;
 
 interface ServiceInterface
 {
-    protected AbstractRepository $repository;
-
     /**
      * Get the repository instance.
      */

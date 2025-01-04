@@ -27,4 +27,9 @@ abstract class Controller
 
         return response()->json($message ?? $this->messageErrorDefault, $status);
     }
+
+    public function noContentResponse()
+    {
+        return response()->noContent();
+    }
 }

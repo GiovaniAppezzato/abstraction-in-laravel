@@ -10,11 +10,6 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 interface RepositoryInterface
 {
     /**
-     * @var Model $model - Model instance
-     */
-    protected Model $model;
-
-    /**
      * Get model instance
      */
     public function getModel(): Model;

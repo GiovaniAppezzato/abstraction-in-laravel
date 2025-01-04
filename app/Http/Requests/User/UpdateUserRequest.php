@@ -2,8 +2,9 @@
 
 namespace App\Http\Requests\User;
 
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Foundation\Http\FormRequest;
 use App\Services\User\UserService;
 
 class UpdateUserRequest extends FormRequest
@@ -23,7 +24,7 @@ class UpdateUserRequest extends FormRequest
      */
     public function rules(): array
     {
-        $param = $this->route('user');
+        $param = Auth::user() ? Auth::user()->id : $this->route('user');
 
         $userToBeIgnored = app(UserService::class)->find($param);
 
