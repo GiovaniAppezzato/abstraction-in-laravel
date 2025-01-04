@@ -67,6 +67,9 @@ abstract class AbstractController extends Controller
         return $this->successResponse($data);
     }
 
+    /**
+     * Display the specified resource.
+     */
     public function show(int|string $id): JsonResponse
     {
         $with = request()->has('with') ? (array) request()->get('with') : $this->with;
@@ -76,6 +79,9 @@ abstract class AbstractController extends Controller
         return $this->successResponse($data);
     }
 
+    /**
+     * Store a newly created resource in storage.
+     */
     public function store(Request $request): JsonResponse
     { 
         try {
@@ -104,6 +110,9 @@ abstract class AbstractController extends Controller
         }
     }
 
+    /**
+     * Update the specified resource in storage.
+     */
     public function update(Request $request, int|string $id)
     {
         try {
@@ -132,6 +141,9 @@ abstract class AbstractController extends Controller
         }
     }
 
+    /**
+     * Remove the specified resource from storage.
+     */
     public function destroy($id): JsonResponse
     {
         try {
