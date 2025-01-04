@@ -48,7 +48,7 @@ abstract class AbstractRepository implements RepositoryInterface
     /**
      * Find a record by id or public_id
      * 
-     * @throws ModelNotFoundException|Exception
+     * @throws ModelNotFoundException
      */
     public function find(int|string $id, array $with = [], bool $throwException = true): Model|null 
     {
@@ -70,7 +70,7 @@ abstract class AbstractRepository implements RepositoryInterface
     /**
      * Find a record by where clause
      * 
-     * @throws ModelNotFoundException|Exception
+     * @throws ModelNotFoundException
      */
     public function findOneWhere(array $where, array $with = [], bool $throwException = true): Model|null 
     {
@@ -99,5 +99,13 @@ abstract class AbstractRepository implements RepositoryInterface
     public function create(array $data): Model 
     {
         return $this->getModel()->create($data);
+    }
+
+    /**
+     * Update a record
+     */
+    public function update(Model $model, array $data): bool
+    {
+        return $model->fill($data)->save();
     }
 }

@@ -75,7 +75,7 @@ abstract class AbstractController extends Controller
         return $this->successResponse($data);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     { 
         try {
             if ($this->storeFormRequest) {
@@ -92,6 +92,30 @@ abstract class AbstractController extends Controller
             DB::commit();
 
             return $this->successResponse($response, Response::HTTP_CREATED);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            
+            return $this->errorResponse($e->getMessage());
+        }
+    }
+
+    public function update(Request $request, int|string $id)
+    {
+        try {
+            if ($this->updateFormRequest) {
+                $requestValidate = app($this->updateFormRequest);
+                $request->validate($requestValidate->rules());
+            }
+        } catch (ValidationException $e) {
+            return response()->json($e->errors(), Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        try {
+            DB::beginTransaction();
+            $response = $this->service->update($id, $request->all());
+            DB::commit();
+
+            return $this->successResponse($response);
         } catch (\Exception $e) {
             DB::rollBack();
             

@@ -4,7 +4,6 @@ namespace App\Services;
 
 use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Validation\ValidationException;
 use Illuminate\Pagination\LengthAwarePaginator;
 use App\Repositories\AbstractRepository;
 
@@ -56,6 +55,11 @@ abstract class AbstractService implements ServiceInterface
         return true;
     }
 
+    /**
+     * Save a new record.
+     * 
+     * @throws \Exception
+     */
     public function save(array $data): Model
     {
         $data = $this->beforeSave($data);
@@ -75,6 +79,54 @@ abstract class AbstractService implements ServiceInterface
      * Override when you need to adjust data after saving.
      */
     public function afterSave(Model $model, array $params): Model
+    {
+        return $model;
+    }
+
+    /**
+     * Override when you need to adjust data for updating.
+     */
+    public function beforeUpdate(int|string $id, array $data): array
+    {
+        return $data;
+    }
+
+    /**
+     * Override when you need to validate data for updating.
+     */
+    public function validateOnUpdate(int|string $id, array $data): bool
+    {
+        return true;
+    }
+
+    /**
+     * Update a record.
+     * 
+     * @throws \Exception
+     */
+    public function update(int|string $id, array $data): Model
+    {
+        $data = $this->beforeUpdate($id, $data);
+
+        throw_if(
+            !$this->validateOnUpdate($id, $data),
+            \Exception::class,
+            'Validation failed on update!'
+        );
+
+        $model = $this->getRepository()->find($id);
+        
+        $this->getRepository()->update($model, $data);
+
+        $model->refresh();
+
+        return $this->afterUpdate($model, $data);
+    }
+
+    /**
+     * Override when you need to adjust data after updating.
+     */
+    public function afterUpdate(Model $model, array $params): Model
     {
         return $model;
     }
