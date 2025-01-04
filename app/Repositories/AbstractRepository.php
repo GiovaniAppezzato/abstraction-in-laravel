@@ -116,4 +116,12 @@ abstract class AbstractRepository implements RepositoryInterface
     {
         return $this->getModel()->updateOrCreate($dataToCheck, $params);
     }
+
+    /**
+     * Delete a record
+     */
+    public function delete(Model $model): bool
+    {
+        return $model->delete();
+    }
 }

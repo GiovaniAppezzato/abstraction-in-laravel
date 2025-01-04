@@ -122,4 +122,19 @@ abstract class AbstractController extends Controller
             return $this->errorResponse($e->getMessage());
         }
     }
+
+    public function destroy($id): JsonResponse
+    {
+        try {
+            DB::beginTransaction();
+            $this->service->delete($id);
+            DB::commit();
+
+            return $this->successResponse('Record deleted successfully.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            
+            return $this->errorResponse($e->getMessage());
+        }
+    }
 }

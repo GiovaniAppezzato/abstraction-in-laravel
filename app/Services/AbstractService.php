@@ -159,6 +159,52 @@ abstract class AbstractService implements ServiceInterface
         return $model;
     }
 
+    /**
+     * Override when you need to adjust data before updating.
+     */
+    public function beforeDelete(int|string $id): int|string
+    {
+        return $id;
+    }
+
+    /**
+     * Override when you need to validate data for deleting.
+     */
+    public function validateOnDelete(int|string $id): bool
+    {
+        return true;
+    }
+
+    /**
+     * Delete a record.
+     * 
+     * @throws \Exception
+     */
+    public function delete(int|string $id): void
+    {
+        $id = $this->beforeDelete($id);
+
+        throw_if(
+            !$this->validateOnDelete($id),
+            \Exception::class,
+            'Validation failed on delete!'
+        );
+
+        $model = $this->getRepository()->find($id);
+
+        $isDeleted = $this->getRepository()->delete($model);
+
+        $this->afterDelete($id, $isDeleted);
+    }
+
+    /**
+     * Override when you need to adjust data after deleting.
+     */
+    public function afterDelete(int|string $id, bool $isDeleted): void
+    {
+        //
+    }
+
     private function cleanParams(array $params, $keys = []): array
     {
         return array_diff_key($params, array_flip($keys));
