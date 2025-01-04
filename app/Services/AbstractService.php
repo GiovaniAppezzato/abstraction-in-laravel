@@ -40,27 +40,16 @@ abstract class AbstractService implements ServiceInterface
         return $this->getRepository()->find($id, $with);
     }
 
-    /**
-     * Override when you need to adjust data before saving.
-     */
     public function beforeSave(array $params): array
     {
         return $params;
     }
 
-    /**
-     * Override when you need to validate data for saving.
-     */
     public function validateOnSave(array $params): bool
     {
         return true;
     }
 
-    /**
-     * Save a new record.
-     * 
-     * @throws \Exception
-     */
     public function save(array $data): Model
     {
         $data = $this->beforeSave($data);
@@ -76,35 +65,21 @@ abstract class AbstractService implements ServiceInterface
         return $this->afterSave($model, $data);
     }
 
-    /**
-     * Override when you need to adjust data after saving.
-     */
     public function afterSave(Model $model, array $params): Model
     {
         return $model;
     }
 
-    /**
-     * Override when you need to adjust data for updating.
-     */
     public function beforeUpdate(int|string $id, array $data): array
     {
         return $data;
     }
 
-    /**
-     * Override when you need to validate data for updating.
-     */
     public function validateOnUpdate(int|string $id, array $data): bool
     {
         return true;
     }
 
-    /**
-     * Update a record.
-     * 
-     * @throws \Exception
-     */
     public function update(int|string $id, array $data): Model
     {
         $data = $this->beforeUpdate($id, $data);
@@ -124,25 +99,16 @@ abstract class AbstractService implements ServiceInterface
         return $this->afterUpdate($model, $data);
     }
 
-    /**
-     * Override when you need to adjust data after updating.
-     */
     public function afterUpdate(Model $model, array $params): Model
     {
         return $model;
     }
 
-    /**
-     * Override when you need to adjust data for updating or create.
-     */
     public function beforeUpdateOrCreate(array $data): array
     {
         return $data;
     }
 
-    /**
-     * Update or create a record.
-     */
     public function updateOrCreate(array $dataToCheck, array $params): Model
     {
         $params = $this->beforeUpdateOrCreate($params);
@@ -152,25 +118,16 @@ abstract class AbstractService implements ServiceInterface
         return $this->afterUpdateOrCreate($model, $params);
     }
 
-    /**
-     * Override when you need to adjust data after updating or create.
-     */
     public function afterUpdateOrCreate(Model $model, array $params): Model
     {
         return $model;
     }
 
-    /**
-     * Override when you need to adjust data before updating.
-     */
     public function beforeDelete(int|string $id): int|string
     {
         return $id;
     }
 
-    /**
-     * Override when you need to validate data for deleting.
-     */
     public function validateOnDelete(int|string $id): bool
     {
         return true;
@@ -179,7 +136,7 @@ abstract class AbstractService implements ServiceInterface
     /**
      * Delete a record.
      * 
-     * @throws \Exception
+     * @throws ValidationOnAbstractServiceException
      */
     public function delete(int|string $id): void
     {
@@ -198,9 +155,6 @@ abstract class AbstractService implements ServiceInterface
         $this->afterDelete($id, $isDeleted);
     }
 
-    /**
-     * Override when you need to adjust data after deleting.
-     */
     public function afterDelete(int|string $id, bool $isDeleted): void
     {
         //
