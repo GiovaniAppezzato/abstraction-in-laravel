@@ -133,11 +133,6 @@ abstract class AbstractService implements ServiceInterface
         return true;
     }
 
-    /**
-     * Delete a record.
-     * 
-     * @throws ValidationOnAbstractServiceException
-     */
     public function delete(int|string $id): void
     {
         $id = $this->beforeDelete($id);
