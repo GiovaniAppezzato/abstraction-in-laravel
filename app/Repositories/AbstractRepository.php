@@ -108,4 +108,12 @@ abstract class AbstractRepository implements RepositoryInterface
     {
         return $model->fill($data)->save();
     }
+
+    /**
+     * Update or create a record
+     */
+    public function updateOrCreate(array $dataToCheck, array $params): Model
+    {
+        return $this->getModel()->updateOrCreate($dataToCheck, $params);
+    }
 }

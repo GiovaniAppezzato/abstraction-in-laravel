@@ -131,6 +131,34 @@ abstract class AbstractService implements ServiceInterface
         return $model;
     }
 
+    /**
+     * Override when you need to adjust data for updating or create.
+     */
+    public function beforeUpdateOrCreate(array $data): array
+    {
+        return $data;
+    }
+
+    /**
+     * Update or create a record.
+     */
+    public function updateOrCreate(array $dataToCheck, array $params): Model
+    {
+        $params = $this->beforeUpdateOrCreate($params);
+
+        $model = $this->getRepository()->updateOrCreate($dataToCheck, $params);
+
+        return $this->afterUpdateOrCreate($model, $params);
+    }
+
+    /**
+     * Override when you need to adjust data after updating or create.
+     */
+    public function afterUpdateOrCreate(Model $model, array $params): Model
+    {
+        return $model;
+    }
+
     private function cleanParams(array $params, $keys = []): array
     {
         return array_diff_key($params, array_flip($keys));
