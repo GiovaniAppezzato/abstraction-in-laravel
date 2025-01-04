@@ -6,6 +6,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 use App\Repositories\AbstractRepository;
+use App\Exceptions\ValidationOnAbstractServiceException;
 
 abstract class AbstractService implements ServiceInterface
 {
@@ -66,7 +67,7 @@ abstract class AbstractService implements ServiceInterface
 
         throw_if(
             !$this->validateOnSave($data),
-            \Exception::class,
+            ValidationOnAbstractServiceException::class,
             'Validation failed on insert!'
         );
 
@@ -110,7 +111,7 @@ abstract class AbstractService implements ServiceInterface
 
         throw_if(
             !$this->validateOnUpdate($id, $data),
-            \Exception::class,
+            ValidationOnAbstractServiceException::class,
             'Validation failed on update!'
         );
 
@@ -186,7 +187,7 @@ abstract class AbstractService implements ServiceInterface
 
         throw_if(
             !$this->validateOnDelete($id),
-            \Exception::class,
+            ValidationOnAbstractServiceException::class,
             'Validation failed on delete!'
         );
 

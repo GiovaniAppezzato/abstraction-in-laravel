@@ -8,6 +8,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Validation\ValidationException;
+use App\Exceptions\ValidationOnAbstractServiceException;
 
 abstract class AbstractController extends Controller
 {
@@ -92,8 +93,12 @@ abstract class AbstractController extends Controller
             DB::commit();
 
             return $this->successResponse($response, Response::HTTP_CREATED);
-        } catch (\Exception $e) {
+        } catch (\Exception|ValidationOnAbstractServiceException $e) {
             DB::rollBack();
+
+            if($e instanceof ValidationOnAbstractServiceException) {
+                return $this->errorResponse($e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
+            }
             
             return $this->errorResponse($e->getMessage());
         }
@@ -116,8 +121,12 @@ abstract class AbstractController extends Controller
             DB::commit();
 
             return $this->successResponse($response);
-        } catch (\Exception $e) {
+        } catch (\Exception|ValidationOnAbstractServiceException $e) {
             DB::rollBack();
+
+            if($e instanceof ValidationOnAbstractServiceException) {
+                return $this->errorResponse($e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
+            }
             
             return $this->errorResponse($e->getMessage());
         }
@@ -131,8 +140,12 @@ abstract class AbstractController extends Controller
             DB::commit();
 
             return $this->successResponse('Record deleted successfully.');
-        } catch (\Exception $e) {
+        } catch (\Exception|ValidationOnAbstractServiceException $e) {
             DB::rollBack();
+
+            if($e instanceof ValidationOnAbstractServiceException) {
+                return $this->errorResponse($e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
+            }
             
             return $this->errorResponse($e->getMessage());
         }
