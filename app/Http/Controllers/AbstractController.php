@@ -18,11 +18,6 @@ abstract class AbstractController extends Controller
     protected $with = [];
 
     /**
-     * @var array $withCount - Eager load relationships with count
-     */
-    protected $withCount = [];
-
-    /**
      * @var AbstractService $service - Service layer
      */
     protected AbstractService $service;
