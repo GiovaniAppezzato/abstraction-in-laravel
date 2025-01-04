@@ -18,9 +18,4 @@ class UserService extends AbstractService
 
         return $params;
     }
-
-    public function validateOnSave(array $params): bool
-    {
-        return false;
-    }
 }
