@@ -11,4 +11,9 @@ class UserRepository extends AbstractRepository
     {
         $this->model = $model;
     }
+
+    public function findByEmail(string $email): User|null
+    {
+        return $this->getModel()->where('email', $email)->first();
+    }
 }

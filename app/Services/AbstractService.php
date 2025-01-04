@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use Illuminate\Support\Collection;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Pagination\LengthAwarePaginator;
 use App\Repositories\AbstractRepository;
 
@@ -33,9 +35,48 @@ abstract class AbstractService implements ServiceInterface
         return $this->getRepository()->allWithoutPagination($where, $with, $orderBy, $direction);
     }
 
-    public function find(int|string $id, array $with = [])
+    public function find(int|string $id, array $with = []): Model|null
     {
         return $this->getRepository()->find($id, $with);
+    }
+
+    /**
+     * Override when you need to adjust data before saving.
+     */
+    public function beforeSave(array $params): array
+    {
+        return $params;
+    }
+
+    /**
+     * Override when you need to validate data for saving.
+     */
+    public function validateOnSave(array $params): bool
+    {
+        return true;
+    }
+
+    public function save(array $data): Model
+    {
+        $data = $this->beforeSave($data);
+
+        throw_if(
+            !$this->validateOnSave($data),
+            \Exception::class,
+            'Validation failed on insert!'
+        );
+
+        $model = $this->getRepository()->create($data);
+
+        return $this->afterSave($model, $data);
+    }
+
+    /**
+     * Override when you need to adjust data after saving.
+     */
+    public function afterSave(Model $model, array $params): Model
+    {
+        return $model;
     }
 
     private function cleanParams(array $params, $keys = []): array

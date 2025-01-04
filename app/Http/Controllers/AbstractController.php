@@ -5,6 +5,10 @@ namespace App\Http\Controllers;
 use App\Services\AbstractService;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Validation\ValidationException;
 
 abstract class AbstractController extends Controller
 {
@@ -44,7 +48,7 @@ abstract class AbstractController extends Controller
 
         $data = $this->service->all($request->all(), $with, $perPage);
 
-        return response()->json($data);
+        return $this->successResponse($data);
     }
 
     /**
@@ -60,7 +64,7 @@ abstract class AbstractController extends Controller
 
         $data = $this->service->allWithoutPagination($request->all(), $with, $orderBy, $direction);
 
-        return response()->json($data);
+        return $this->successResponse($data);
     }
 
     public function show(int|string $id): JsonResponse
@@ -69,6 +73,30 @@ abstract class AbstractController extends Controller
 
         $data = $this->service->find($id, $with);
 
-        return response()->json($data);
+        return $this->successResponse($data);
+    }
+
+    public function store(Request $request)
+    { 
+        try {
+            if ($this->storeFormRequest) {
+                $requestValidate = app($this->storeFormRequest);
+                $request->validate($requestValidate->rules());
+            }
+        } catch (ValidationException $e) {
+            return response()->json($e->errors(), Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        try {
+            DB::beginTransaction();
+            $response = $this->service->save($request->all());
+            DB::commit();
+
+            return $this->successResponse($response, Response::HTTP_CREATED);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            
+            return $this->errorResponse($e->getMessage());
+        }
     }
 }

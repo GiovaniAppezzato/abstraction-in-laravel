@@ -11,4 +11,16 @@ class UserService extends AbstractService
     {
         $this->repository = $repository;
     }
+
+    public function beforeSave(array $params): array
+    {
+        $params['password'] = bcrypt($params['password']);
+
+        return $params;
+    }
+
+    public function validateOnSave(array $params): bool
+    {
+        return false;
+    }
 }

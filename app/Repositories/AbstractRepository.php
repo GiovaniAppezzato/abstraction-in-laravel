@@ -47,8 +47,11 @@ abstract class AbstractRepository implements RepositoryInterface
 
     /**
      * Find a record by id or public_id
+     * 
+     * @throws ModelNotFoundException|Exception
      */
-    public function find(int|string $id, array $with = [], bool $throwException = true) {
+    public function find(int|string $id, array $with = [], bool $throwException = true): Model|null 
+    {
         if(is_numeric($id)) {
             $model = $this->getModel()->with($with)->find($id);
         } else {
@@ -64,7 +67,13 @@ abstract class AbstractRepository implements RepositoryInterface
         return $model;
     }
 
-    public function findOneWhere(array $where, array $with = [], bool $throwException = true) {
+    /**
+     * Find a record by where clause
+     * 
+     * @throws ModelNotFoundException|Exception
+     */
+    public function findOneWhere(array $where, array $with = [], bool $throwException = true): Model|null 
+    {
         $model = $this->getModel()->where($where)->with($with)->first();
 
         throw_if(
@@ -74,5 +83,21 @@ abstract class AbstractRepository implements RepositoryInterface
         );
 
         return $model;
+    }
+
+    /**
+     * Retrieve records based on where clause
+     */
+    public function where(array $where, array $with = []): Collection
+    {
+        return $this->getModel()->where($where)->with($with)->get();
+    }
+
+    /**
+     * Create a new record
+     */
+    public function create(array $data): Model 
+    {
+        return $this->getModel()->create($data);
     }
 }
