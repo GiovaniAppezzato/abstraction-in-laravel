@@ -24,7 +24,7 @@ class UpdateUserRequest extends FormRequest
      */
     public function rules(): array
     {
-        $param = Auth::user() ? Auth::user()->id : $this->route('user');
+        $param = $this->route('user');
 
         $userToBeIgnored = app(UserService::class)->find($param);
 
