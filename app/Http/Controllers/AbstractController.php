@@ -93,11 +93,11 @@ abstract class AbstractController extends Controller
         } catch (\Exception|ValidationOnAbstractServiceException $e) {
             DB::rollBack();
 
-            if($e instanceof ValidationOnAbstractServiceException) {
-                return $this->errorResponse($e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
-            }
-            
-            return $this->errorResponse($e->getMessage());
+            $status = $e instanceof ValidationOnAbstractServiceException 
+                ? Response::HTTP_UNPROCESSABLE_ENTITY 
+                : Response::HTTP_BAD_REQUEST;
+
+            return $this->errorResponse($e->getMessage(), $status);
         }
     }
 
@@ -120,12 +120,12 @@ abstract class AbstractController extends Controller
         } catch (\Exception|ValidationOnAbstractServiceException $e) {
             DB::rollBack();
 
-            if($e instanceof ValidationOnAbstractServiceException) {
-                return $this->errorResponse($e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
-            }
-            
-            return $this->errorResponse($e->getMessage());
-        }
+            $status = $e instanceof ValidationOnAbstractServiceException 
+                ? Response::HTTP_UNPROCESSABLE_ENTITY 
+                : Response::HTTP_BAD_REQUEST;
+
+            return $this->errorResponse($e->getMessage(), $status);
+        } 
     }
 
     /**
@@ -142,11 +142,11 @@ abstract class AbstractController extends Controller
         } catch (\Exception|ValidationOnAbstractServiceException $e) {
             DB::rollBack();
 
-            if($e instanceof ValidationOnAbstractServiceException) {
-                return $this->errorResponse($e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
-            }
-            
-            return $this->errorResponse($e->getMessage());
+            $status = $e instanceof ValidationOnAbstractServiceException 
+                ? Response::HTTP_UNPROCESSABLE_ENTITY 
+                : Response::HTTP_BAD_REQUEST;
+
+            return $this->errorResponse($e->getMessage(), $status);
         }
     }
 }

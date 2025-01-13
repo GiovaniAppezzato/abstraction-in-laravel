@@ -54,7 +54,11 @@ class AuthController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
 
-            return $this->errorResponse($e->getMessage(), Response::HTTP_BAD_REQUEST);
+            $status = $e instanceof ValidationOnAbstractServiceException 
+                ? Response::HTTP_UNPROCESSABLE_ENTITY 
+                : Response::HTTP_BAD_REQUEST;
+
+            return $this->errorResponse($e->getMessage(), $status);
         }
     }
 
@@ -85,11 +89,11 @@ class AuthController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
 
-            if($e instanceof ValidationOnAbstractServiceException) {
-                return $this->errorResponse($e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
-            }
+            $status = $e instanceof ValidationOnAbstractServiceException 
+                ? Response::HTTP_UNPROCESSABLE_ENTITY 
+                : Response::HTTP_BAD_REQUEST;
 
-            return $this->errorResponse($e->getMessage(), Response::HTTP_BAD_REQUEST);
+            return $this->errorResponse($e->getMessage(), $status);
         }
     }
 }
