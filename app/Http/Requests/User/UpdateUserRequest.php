@@ -3,7 +3,6 @@
 namespace App\Http\Requests\User;
 
 use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Foundation\Http\FormRequest;
 use App\Services\User\UserService;
 
