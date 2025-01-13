@@ -79,13 +79,9 @@ abstract class AbstractController extends Controller
      */
     public function store(Request $request): JsonResponse
     { 
-        try {
-            if ($this->storeFormRequest) {
-                $requestValidate = app($this->storeFormRequest);
-                $request->validate($requestValidate->rules());
-            }
-        } catch (ValidationException $e) {
-            return response()->json($e->errors(), Response::HTTP_UNPROCESSABLE_ENTITY);
+        if ($this->storeFormRequest) {
+            $requestValidate = app($this->storeFormRequest);
+            $request->validate($requestValidate->rules());
         }
 
         try {
@@ -93,7 +89,7 @@ abstract class AbstractController extends Controller
             $response = $this->service->save($request->all());
             DB::commit();
 
-            return $this->successResponse($response, Response::HTTP_CREATED);
+            return $this->successResponse($response, status: Response::HTTP_CREATED);
         } catch (\Exception|ValidationOnAbstractServiceException $e) {
             DB::rollBack();
 
@@ -110,13 +106,9 @@ abstract class AbstractController extends Controller
      */
     public function update(Request $request, int|string $id)
     {
-        try {
-            if ($this->updateFormRequest) {
-                $requestValidate = app($this->updateFormRequest);
-                $request->validate($requestValidate->rules());
-            }
-        } catch (ValidationException $e) {
-            return response()->json($e->errors(), Response::HTTP_UNPROCESSABLE_ENTITY);
+        if ($this->updateFormRequest) {
+            $requestValidate = app($this->updateFormRequest);
+            $request->validate($requestValidate->rules());
         }
 
         try {
@@ -146,7 +138,7 @@ abstract class AbstractController extends Controller
             $this->service->delete($id);
             DB::commit();
 
-            return $this->successResponse('Record deleted successfully.');
+            return $this->successResponse(message: 'Record deleted successfully.');
         } catch (\Exception|ValidationOnAbstractServiceException $e) {
             DB::rollBack();
 

@@ -14,21 +14,51 @@ abstract class Controller
 
     public function successResponse(
         mixed $data = null,
+        string $message = null,
         int $status = Response::HTTP_OK
     ): JsonResponse {
-        return response()->json($data ?? $this->messageSuccessDefault, $status);
+        if(is_null($message)) {
+            $message = $this->messageSuccessDefault;
+        }
+
+        $response = [
+            'message' => $message,
+            'status_code' => $status,
+            'is_successful' => true,
+        ];
+
+        if(!is_null($data)) {
+            $response['data'] = $data;
+        }
+
+        return response()->json($response, $status);
     }
 
     public function errorResponse(
         string $message = null,
-        int $status = Response::HTTP_BAD_REQUEST
+        int $status = Response::HTTP_BAD_REQUEST,
+        mixed $data = null
     ): JsonResponse {
         // @TODO: Add logging here.
 
-        return response()->json($message ?? $this->messageErrorDefault, $status);
+        if(is_null($message)) {
+            $message = $this->messageErrorDefault;
+        }
+
+        $response = [
+            'message' => $message,
+            'status_code' => $status,
+            'is_successful' => false,
+        ];
+
+        if(!is_null($data)) {
+            $response['data'] = $data;
+        }
+
+        return response()->json($response, $status);
     }
 
-    public function noContentResponse()
+    public function noContentResponse() 
     {
         return response()->noContent();
     }

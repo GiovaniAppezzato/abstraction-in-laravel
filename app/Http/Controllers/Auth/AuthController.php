@@ -11,6 +11,7 @@ use App\Services\User\UserService;
 use App\Http\Requests\Auth\SignInRequest;
 use App\Http\Requests\User\StoreUserRequest;
 use App\Http\Requests\User\UpdateUserRequest;
+use App\Exceptions\ValidationOnAbstractServiceException;
 
 class AuthController extends Controller
 {
@@ -29,7 +30,7 @@ class AuthController extends Controller
             return $this->successResponse([
                 'plain_text_token' => $user->createToken('auth')->plainTextToken,
                 'user' => $user,
-            ], Response::HTTP_CREATED);
+            ], status: Response::HTTP_CREATED);
         }
 
         return response()->json('Unauthorized', Response::HTTP_UNAUTHORIZED);
@@ -49,7 +50,7 @@ class AuthController extends Controller
             return $this->successResponse([
                 'plain_text_token' => $plainTextToken,
                 'user' => $user,
-            ], Response::HTTP_CREATED);
+            ], status: Response::HTTP_CREATED);
         } catch (\Exception $e) {
             DB::rollBack();
 
@@ -83,6 +84,10 @@ class AuthController extends Controller
             return $this->successResponse($user);
         } catch (\Exception $e) {
             DB::rollBack();
+
+            if($e instanceof ValidationOnAbstractServiceException) {
+                return $this->errorResponse($e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
+            }
 
             return $this->errorResponse($e->getMessage(), Response::HTTP_BAD_REQUEST);
         }
