@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 use App\Http\Controllers\Controller;
 use App\Services\User\UserService;
+use App\Http\Requests\Auth\SignInRequest;
 use App\Http\Requests\User\StoreUserRequest;
 use App\Http\Requests\User\UpdateUserRequest;
 
@@ -17,13 +18,8 @@ class AuthController extends Controller
         protected UserService $service
     ) {}
 
-    public function signIn(Request $request)
+    public function signIn(SignInRequest $request)
     {
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ]);
-
         $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
@@ -77,8 +73,10 @@ class AuthController extends Controller
     {
         try {
             DB::beginTransaction();
+
+            $user = Auth::user();
             
-            $user = $this->service->update(Auth::user()->id, $request->validated());
+            $user = $this->service->update($user->id, $request->validated());
 
             DB::commit();
 
