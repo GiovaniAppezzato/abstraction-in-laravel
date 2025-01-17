@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
-use Illuminate\Validation\ValidationException;
 use App\Exceptions\ValidationOnAbstractServiceException;
 
 abstract class AbstractController extends Controller
