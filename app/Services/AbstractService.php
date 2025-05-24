@@ -152,7 +152,7 @@ abstract class AbstractService implements ServiceInterface
 
     public function afterDelete(int|string $id, bool $isDeleted): void
     {
-        //
+        // Optional implementation
     }
 
     private function cleanParams(array $params, $keys = []): array
